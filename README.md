@@ -1,27 +1,50 @@
-# Tommy Na Hub
+# tommyna-hub — media kit
 
-The official personal hub for Tommy Na. This site serves as a landing page for my social media, professional links, and shop.
+Static site for **www.tommyna.com**, served by the Cloudflare Worker `tommyna-hub`.
 
-## About
-Cardiac Sonography student, content creator, and fantasy sports enthusiast. This project is a custom-built, lightweight personal hub designed to centralize my digital presence.
+## Files
 
-## Tech Stack
-- **Frontend:** HTML5, CSS3
-- **Deployment:** Cloudflare Pages
-- **Version Control:** GitHub
+```
+.
+├── index.html        ← the whole site (HTML + CSS + JS in one file)
+├── logos/            ← brand logos (nongshim.png, kiehls.png, ...)
+├── headshot.jpg      ← optional hero photo
+├── wrangler.toml     ← Worker config (serves the folder as static assets)
+└── .assetsignore     ← files that must NOT be uploaded
+```
 
-## How to Update
-To add new links or change existing ones:
-1. Edit `index.html` in your local text editor.
-2. Commit your changes and push to the `main` branch.
-3. Cloudflare will automatically detect the push and redeploy the site.
+## Deploy
 
-## Socials & Links
-- [Instagram](https://www.instagram.com/tmmyna/)
-- [TikTok](https://www.tiktok.com/@tmmyna)
-- [YouTube](https://www.youtube.com/c/tommyna/)
-- [Discord](https://discord.com/invite/9q6FggKkAR)
-- [Fourthwall Shop](https://tommy-na-shop.fourthwall.com)
+```bash
+npx wrangler login     # first time only
+npx wrangler deploy
+```
 
----
-*Built with ❤️ by Tommy Na*
+That's it. `www.tommyna.com` is already attached to the `tommyna-hub` Worker
+as a custom domain, so no DNS changes are needed.
+
+## Verify it worked
+
+Open https://www.tommyna.com/logos/nongshim.png — you should see the logo image.
+If you get a 404, the file is missing or misnamed (all lowercase, exact spelling).
+
+## Logo filenames
+
+| Brand                | File                          |
+| -------------------- | ----------------------------- |
+| Nongshim             | `logos/nongshim.png`          |
+| Kiehl's              | `logos/kiehls.png`            |
+| Miniso               | `logos/miniso.png`            |
+| Dashu                | `logos/dashu.png`             |
+| Forte Series         | `logos/forte-series.png`      |
+| Endorphins Running   | `logos/endorphins.png`        |
+| Washington Nationals | `logos/nationals.png`         |
+
+Any missing file falls back to a typographic tile showing the brand name,
+so the section still looks finished.
+
+## Editing content
+
+All text, stats and links live in one object near the bottom of `index.html`,
+inside `<script>` — look for `const mediaKitData = {`. Change a value there and
+redeploy; the page re-renders from it.
